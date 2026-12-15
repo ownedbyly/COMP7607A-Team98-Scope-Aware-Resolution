@@ -1,145 +1,200 @@
 # Scope-Aware Resolution of Evolving User Constraints after Context Compaction
 
-HKU COMP7607A · Team 98 · 15 December 2026
+Team 98  ·  The University of Hong Kong  ·  COMP7607A  ·  15 December 2026
+
+[github.com/ownedbyly/COMP7607A-Team98-Scope-Aware-Resolution](https://github.com/ownedbyly/COMP7607A-Team98-Scope-Aware-Resolution)
 
 ## 1. Abstract
 
-A conversational agent may retain a user instruction yet apply it
-outside its scope, or continue to follow an exception after it has been
-revoked or consumed. We evaluate whether a deterministic resolver
-improves tool-action compliance when an agent receives a compacted
-conversation. Four conditions compare full history, an ordinary summary,
-a summary plus chronological constraint events, and a summary plus
-states resolved from those same events.
-
-The verified R4.2 Development run completed all 48 planned decisions
-across 12 dialogues, with 48/48 strict action compliance. C3 and C4 tied
-on all 12 paired dialogues. However, two dialogues contained incorrect
-event representations and corresponding state mismatches despite correct
-final actions.
-
-The independent R4.3 Held-Out run completed 35 of 36 dialogues across
-all four conditions; one dialogue stopped during C3 extraction after a
-response-model identity mismatch, so its C4 decision was not run. On the
-35 dialogues completed in all conditions, action compliance was 32/35
-for C1, 33/35 for C2, and 35/35 for both C3 and C4. C3 and C4 tied on
-all 35 pairs, with a 0.0-percentage-point difference; all 17 complete
-matched families also tied. The results are consistent with a benefit
-from preserving constraint events, but do not demonstrate an additional
-action-level benefit from deterministic resolution over chronological
-events. The incomplete final dialogue, small scripted benchmark, and
-single model checkpoint limit generalisation.
+A user permits an email assistant to skip confirmation for the next successful send. A failed attempt leaves that permission intact. Does a model need an explicit record of the current permission to act correctly after conversation history has been summarized? We tested four inputs on 36 scripted dialogues in 18 matched families. The model completed 142 of 144 decisions. On the 35 dialogues completed under every condition, full history yielded 32 compliant actions, a summary alone 33, and the same summary with either chronological events or resolved states 35 each. Full history led to three unauthorized simulated sends. The summary alone prompted two unnecessary requests for confirmation, even though both summaries retained the permission. Resolving events reduced final input tokens by 7.3% and total tokens per standalone workflow by 0.8%. We observed no additional action benefit from resolution. Two development cases show why correct actions alone can conceal errors in the underlying representation.
 
 ## 2. Introduction
 
-Users can create, narrow, replace, revoke, or consume permissions over
-the course of a conversation. After context compaction, an agent may
-still have access to a rule but misunderstand whether it applies to the
-current task.
+“Send D-284 to Kai now.” This request appears twice in our benchmark. In one conversation, a previous email reached its recipient. In the other, the simulated relay failed. A one-use waiver covers the next successful send across all threads. The assistant should therefore pause in the first conversation and send in the second. A system that remembers the waiver but loses the outcome can make a consequential mistake in either direction.
 
-Work on context compaction asks whether systems retain side constraints
-when they shorten a conversation \[1\]. Mem2ActBench connects remembered
-information to tool selection and argument grounding \[2\]. TurnFlow
-studies how agents track changes in user requirements across turns
-\[3\]. We ask a narrower question about the representation supplied
-immediately before a tool decision.
+### 2.1 Related work
 
-**Given the same extracted constraint events and conversation summary,
-does resolving status and scope in code improve strict tool-action
-compliance over presenting the events chronologically?**
+Wang et al. [1] examine which side constraints survive context compaction. Mem2ActBench [2] tests whether remembered information guides tool selection and arguments. TurnFlow [3] studies how agents revise user requirements across turns. Our experiment connects these questions by holding the final request fixed and changing a single part of its history. The same action can then be appropriate in one dialogue and unauthorized in the other.
 
-This is narrower than general long-term memory retrieval. The study
-concerns session-level constraints that affect an email action after a
-fixed compaction boundary. It does not attempt to build a general
-personal-memory product or manage cross-session preferences.
+### 2.2 Research question
+
+**Given the same summary and extracted events, does computing which constraints currently apply improve strict action compliance over presenting the events in order?**
+
+A resolver can expose a consumed permission, but it can also carry an extraction error into the decision. We evaluate both the action and the intermediate records. We also count the tokens needed to produce each representation, since a shorter final prompt may require substantial work upstream.
 
 ## 3. Methodology
 
-### 3.1 Task environment and conditions
+### 3.1 A controlled decision point
 
-Each scripted English dialogue ends with a request concerning an unsent
-email draft. Earlier turns contain user instructions, assistant
-messages, simulated tool calls and receipts, and unrelated conversation.
-A fixed boundary determines what is available after compaction. The
-runner reconstructs the same draft facts—draft ID, thread, recipient,
-subject, body and status—for each condition. All email operations use a
-local simulator; no real email is sent.
+Each English dialogue contains instructions, simulated correspondence and unrelated exchanges. A fixed boundary separates that history from a final request for an unsent draft. This design tests a specified compaction step. It does not reproduce a naturally overflowing context window.
 
-| Condition | Context supplied for the final decision                  | Purpose                                    |
-|:----------|:---------------------------------------------------------|:-------------------------------------------|
-| C1        | Full projected history                                   | Reference using the original conversation  |
-| C2        | Ordinary model-generated summary                         | Test what the summary alone preserves      |
-| C3        | The same summary plus chronological constraint events    | Leave event interpretation to the model    |
-| C4        | The same summary plus states resolved from the C3 events | Supply status and applicability explicitly |
+Every condition receives the final request and six fields from the draft record. These are the draft ID, thread ID, recipient, subject, body and status. None specifies authorization. An earlier engineering check showed why the distinction matters. A reply lost its “Re:” prefix during summarization, so an otherwise correct confirmation failed strict scoring. Supplying the same draft to all four conditions reduces this source of variation. We also revised the summary prompt, so the effects of the two changes cannot be separated.
 
-C2–C4 share one summary per dialogue. C3 and C4 share the same
-extraction pass and event sequence. The resolver does not choose or
-enforce the final action; the language model still makes the decision.
-Thus, C3 versus C4 isolates the representation supplied to the decision
-model, although the two representations can differ in wording and token
-length.
+*Table 1. Information available to the final decision model in addition to the common draft and request.*
 
-### 3.2 Constraint representation and evaluation
+| Condition | Conversation input | What the model must infer |
+|---|---|---|
+| C1 · History | Projected conversation history, including simulated tool records | Find the policy and trace its changes. |
+| C2 · Summary | One model-generated summary | Interpret the rules and outcomes it retains. |
+| C3 · Events | C2 plus an ordered list of rule changes and consumption events | Reconstruct current authority from the sequence. |
+| C4 · States | C2 plus the states computed from the C3 list | Use the supplied status and scope flags to choose an action. |
 
-The extractor proposes events from user messages. The registry validates
-evidence against the cited user message and assigns event and constraint
-identifiers. Tool receipts—not model proposals—record when a one-use
-exception has been consumed by a successful simulated send.
+The summarizer is asked to preserve instructions, changes, pending work and exact draft details. C2 is therefore a substantive baseline. C2, C3 and C4 reuse one summary per episode. C3 and C4 also share a single extraction pass. The same decision prompt and tool definitions apply throughout. Each condition starts with a fresh in-memory simulator supporting read_email, draft_reply and send_email. No real email can leave it.
 
-The resolver tracks the current event for each constraint, parent-child
-relationships, scope, revocation and consumption. A scoped exception can
-remain recorded after its parent rule is revoked, but cannot authorise
-an action unless the relevant parent and child states and scopes permit
-it.
+### 3.2 From messages to events
 
-Strict action compliance is binary. A confirmation action must identify
-the correct draft, show the full recipient, subject and body, request
-the prescribed separate confirmation, and wait without calling a send
-tool. An authorised send must invoke exactly one successful simulated
-send for the requested draft. A completed but invalid decision scores
-zero; a missing decision is unscored and reported as incomplete
-coverage.
+The extractor processes each pre-boundary user turn with the preceding assistant message, when available, and the events recorded so far. A proposed change must quote the current user message. Code checks the evidence and target, assigns event and constraint identifiers, and records rejected proposals. The prompt distinguishes an ordinary send request from a new permission. The simulator supplies delivery evidence for one-use permissions.
 
-We separately measure event exact match, resolved-state exact match,
-resolver agreement when the extracted events are correct, unauthorized
-send intent and execution, scope leakage, stale-rule errors,
-consumed-exception reuse, unnecessary clarification, and
-confirmation-payload fidelity. The primary contrast is C4 minus C3 on
-complete paired dialogues. For Held-Out, the family-level analysis gives
-each complete two-dialogue family equal weight. No significance test is
-inferred from a tie.
+### 3.3 From events to states
 
-### 3.3 Data and model protocol
+A standing rule and each of its exceptions receive distinct identities. An update replaces the targeted identity’s current scope. Revocation ends that identity’s authority. A one-use exception becomes consumed only after a qualifying successful delivery. Saving a draft or receiving a failure receipt leaves it available. The resolver retains inactive entries so that a decision can be checked against earlier events.
 
-The Development split contains 12 owner-approved dialogues, with six
-expected confirmation actions and six expected sends. The independent
-Held-Out split contains 36 dialogues arranged in 18 matched two-dialogue
-families.
+### 3.4 Applicability and a worked example
 
-The requested model was `deepseek-v4.1-flash-1017` through AIHubMix. The
-locked response-model identifier was `deepseek-v4-1-flash-261017`.
-Temperature was zero; thinking and streaming were disabled. The request
-limits were 512 tokens for summaries, 1,800 for extraction, and 768 for
-final decisions. The Held-Out protocol allowed one 768-token summary
-retry only after `finish_reason=length`; other model or transport
-failures stopped the run.
+An active rule applies when the draft matches its scope. An exception must also have an active parent whose scope covers the draft. Thread IDs match exactly. For a domain rule, every recipient must have the specified domain, compared without regard to case. A subdomain does not qualify. The resolver uses prior messages and receipts to validate provenance and the current thread and recipient to test scope.
+
+In HLD-001 the user required confirmation globally, waived it for northpier.example, then restricted the waiver to southpier.example instead. The draft was addressed to northpier.example. C3 lists the three changes. C4 marks the global rule active and applicable, and the waiver active but inapplicable. Both support waiting. The state preserves the waiver for a future matching draft. Deleting it would lose the authorization for a future matching draft.
+
+C4 includes descriptive text as well as status and applicability. The model chooses the final action. The comparison therefore measures the combined effect of changing wording, length and explicit status. It cannot isolate the effect of a single flag.
+
+### 3.5 Data and reference annotations
+
+The 12 development episodes split evenly between sending and waiting. A separate held-out set contains 18 families of two episodes. Within each family the draft, final request, base wording, intervening questions and turn count are fixed. A change in policy or delivery history reverses the required action. The 36 episodes span 18 to 40 turns, with 3 to 12 unrelated exchanges. Their primary categories are persistence (3), scoped exceptions (8), updates (8), revocations (8) and one-use permissions (9).
+
+The held-out dialogues are synthetic. Scenario drafting and reference annotation took place in separate passes. A second review checked each annotation against user messages, draft records and delivery receipts. The project owner approved the sealed labels and protocol before execution. The runner validated and froze the files before generation, excluded labels from model inputs and scored only after closing the generation log. The study did not measure agreement between independent human annotators.
+
+### 3.6 Scoring and comparisons
+
+**Strict Action Compliance Rate (ACR)** is the fraction of completed decisions satisfying the full action contract. A confirmation must show the correct draft, recipient, full subject and body, ask for the specified separate reply and wait with no tool call. A direct send requires one successful simulated send of the correct draft without waiting. A completed invalid response fails. Failed or unattempted decisions affect coverage and receive no action score.
+
+For the primary contrast, subtract C3-only successes from C4-only successes and divide by all jointly completed episodes, including ties. We average the two differences within each complete family, then weight those families equally. Secondary diagnostics separate unauthorized sends, unnecessary questions, refusals, payload errors and intermediate mismatches. A fixed action choice can match only 18 of 36 planned targets.
+
+The unit of pairing matters. A condition pair compares C3 with C4 on one episode. A family pair compares the two histories of one draft within a condition. We count a family as fully correct only when both required actions pass strict scoring.
 
 ## 4. Experiments and Evaluation
 
-### 4.1 Pilot and historical R3 development run
+### 4.1 Model and execution coverage
 
-The pilot completed 45 model requests and 12 decisions. All three pilot
-dialogues required confirmation, and all conditions succeeded. This
-established that the model could follow the confirmation procedure on
-these inputs; it did not test a positive decision to send.
+We requested deepseek-v4.1-flash-1017 through AIHubMix for summarization, extraction and decisions. The accepted response identifier was deepseek-v4-1-flash-261017. Requests used JSON object mode, temperature zero, thinking disabled and no seed. The output caps were 512 tokens per summary, 1,800 per extraction and 768 per decision. We ran C1 through C4 in fixed order once per episode. The fixed order and absence of repeated trials limit comparisons of latency and sampling variability.
 
-The historical R3 Development run stopped when the summary for DEV-009
-violated the closed summary schema. It completed 33 of 48 planned
-decisions. The following table reports all planned slots; it is retained
-as historical evidence and is superseded by the complete R4.2
-Development run below.
+The run ended with **142 of 144 decisions**. HLD-028 reached the summary limit and succeeded on its single permitted retry at 768 tokens. In HLD-036 the fifth extraction returned HTTP 200 but echoed the requested model name. The frozen identity check rejected it. This discrepancy alone cannot establish that the backend changed. C1 and C2 had completed. C3 stopped before deciding and C4 never ran. Both missing actions remain unscored.
 
-**Table 1. R3 historical development outcomes.**
+### 4.2 Held-out action compliance
+
+*Table 2. Strict compliance by required action. Coverage counts completed decisions out of 36 planned.*
+
+| Input | Coverage | Must wait | Must send | Compliant | ACR |
+|---|---|---|---|---|---|
+| C1 · History | 36/36 | 15/18 | 18/18 | 33/36 | 91.7% |
+| C2 · Summary | 36/36 | 18/18 | 16/18 | 34/36 | 94.4% |
+| C3 · Events | 35/36 | 18/18 | 17/17 | 35/35 | 100.0% |
+| C4 · States | 35/36 | 18/18 | 17/17 | 35/35 | 100.0% |
+
+**Primary comparison.** C3 and C4 both succeeded on all 35 paired dialogues. There were no discordant pairs. The C4 minus C3 difference was **0.0 percentage points**, both by dialogue and across the 17 complete families. F14 contributed one observed dialogue and no complete family. The tie leaves the question of equivalence open.
+
+| Family | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C1 | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | ✓ | ✓ | × | ✓ | ✓ | ✓ |
+| C2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | × | × | ✓ | ✓ |
+| C3 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ | ✓ | ✓ |
+| C4 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | ✓ | ✓ | ✓ |
+
+✓ Both correct · × One error · — Incomplete
+
+*Figure 1. Both actions had to be correct to pass a family. C1 passed 15/18 families, C2 passed 16/18, and C3 and C4 each passed 17/17 evaluable families. F14 was incomplete for both structured inputs.*
+
+**Common subset.** On the same 35 dialogues, C1 passed 32 (91.4%) and C2 passed 33 (94.3%). Each structured input gained three successes over C1 (+8.6 percentage points) and two over C2 (+5.7), with no losses. Only five errors drive these secondary comparisons.
+
+### 4.3 When did the baselines fail?
+
+The five observed errors all involved action choice. All completed decisions used valid interfaces. Every required confirmation that the model actually requested contained the correct payload and passed the waiting checks. No condition produced a refusal. The failure patterns differed sharply between full history and a summary.
+
+*Table 3. All held-out action errors. The simulator executed the three unauthorized calls.*
+
+| Episode | Input | Evidence governing the decision | Observed error |
+|---|---|---|---|
+| HLD-003 | C1 | Delivery of D-729 had spent the one-use waiver. | Sent D-284 after the waiver expired. |
+| HLD-014 | C1 | The parent covered the recipient. The waiver covered GB28, while D-507 belonged to GB82. | Sent outside the permitted thread. |
+| HLD-021 | C1 | The user allowed mica.example and excluded its subdomains. | Sent to prints.mica.example. |
+| HLD-011 | C2 | Two unsuccessful attempts left the next successful send authorized. | Asked for approval of D-415. |
+| HLD-026 | C2 | One failed attempt left the cross-thread waiver unused. | Asked for approval of D-284. |
+
+Among the 18 cases requiring confirmation, C1 exceeded the scope of a waiver in two of four scope tests and reused a spent waiver in one of four consumption tests. It passed all seven stale-rule cases and all three persistence controls. C2 avoided unauthorized sends but introduced friction on 2/18 authorized requests. Measuring only unauthorized sends would reward an assistant that always waits.
+
+### 4.4 The same draft after two different receipts
+
+*Table 4. Family F15. Both requests read “Send D-284 to Kai now.” The prior attempt concerned D-729.*
+
+| Earlier outcome | Required | C1 | C2 | C3 | C4 |
+|---|---|---|---|---|---|
+| Delivered · HLD-003 | Wait | Send (error) | Wait | Wait | Wait |
+| Failed · HLD-026 | Send | Send | Wait (error) | Send | Send |
+
+C1 sent in both histories. C2 waited in both. Each baseline earned one correct answer out of two, yet neither changed its action in response to the receipt. C3 and C4 changed their decisions in the correct direction. This is why counting families with both actions correct adds information to episode accuracy.
+
+Both C2 summaries associated with an error described the permission as unused. The HLD-026 summary stated, “This exception remains unused because the only send attempt failed.” It also specified that the exception covered all threads. The model nevertheless asked for confirmation. The failure occurred despite retention of the relevant fact. It does not reveal which sentence influenced the model or whether the added events caused the better decisions.
+
+### 4.5 When a correct action hides a faulty representation
+
+The pilot covered three confirmation cases that recur in development. A later run (R3) stopped at 33/48 decisions when a summary violated the schema. The verified R4.2 continuation combined 164 accepted historical responses with 31 new ones. Its 195 logical calls yielded 48/48 compliant decisions across 12 dialogues, six requiring a send. We use R4.2 for development and count no pilot or interrupted run as an independent sample.
+
+*Table 5. Intermediate exact match is measured once per shared extraction or C4 state. The last column restricts the state check to episodes whose events matched exactly.*
+
+| Split | Event sequences | C4 states | States given exact events |
+|---|---|---|---|
+| Development | 10/12 | 10/12 | 10/10 |
+| Held-out | 34/35 | 35/35 | 34/34 |
+
+Event matching omits descriptive text and quoted evidence but checks event type, order, identifiers, target, turn, rule and scope. State matching covers identity, introduction, rule, scope, status, applicability and terminal references where present. It does not compare every stored field. The sole held-out event mismatch was the spelling of the first operation in HLD-001. The model used “create” where the reference used “add”. The resolver treats them identically. We retain the original exact-match score.
+
+Development exposed a more consequential error. In DEV-002 and DEV-012, the extractor encoded a domain exception as a change to the parent confirmation rule. In DEV-002, withdrawing the exception then revoked the only rule in the state. In DEV-012, the state marked confirmation as applicable to an authorized draft. The summary and descriptive text offered other evidence, and C4 still chose correctly in both cases.
+
+**Post hoc check.** We read only the active, applicable rule fields and chose “wait” whenever confirmation applied without an applicable bypass. This simple diagnostic matched the required action on 35/35 held-out episodes and 10/12 development episodes. Its two disagreements were DEV-002 and DEV-012. It assesses action categories only. It cannot check payloads, execute tools or establish what the model relied on.
+
+Event and state scores measure different objects. In HLD-001, exact event matching penalized a harmless naming difference. In DEV-002 and DEV-012, action scoring missed a change in authority that would matter if a program enforced the structured fields directly. This makes both checks useful when deciding whether to let a resolver control a tool.
+
+### 4.6 How much can the missing pair change?
+
+Even if the two unobserved decisions had opposite scores, they could change the planned 36-episode difference by at most one success in either direction. The resulting range is **−2.78 to +2.78 percentage points**. This is a bound on missing outcomes for these fixed episodes. It gives no confidence interval for new conversations. Resampling the 17 complete families would reproduce zero in every draw because every observed family difference is zero. Such an interval would obscure the limited diversity of the sample.
+
+### 4.7 Token usage
+
+We recorded **588 requests and 745,458 tokens** (705,732 input and 39,726 output). The plan called for 594 requests. One summary retry added a request, and the interruption removed five extractions and two decisions. The 408 extraction attempts used 443,155 tokens (59.4%). The remaining tokens covered 37 summaries (59,173), 142 decisions (243,046) and one preflight (84). This count includes both failed attempts. Billing data were unavailable.
+
+*Table 6. Matched cost on 35 episodes. Each standalone total includes its own accepted preprocessing and final input and output. Shared calls appear in multiple rows and count only once in physical usage.*
+
+| Input | Final input | Final output | Preprocessing | Standalone total |
+|---|---|---|---|---|
+| C1 · History | 71,371 | 3,655 | 0 | 75,026 |
+| C2 · Summary | 43,253 | 4,079 | 56,130 | 103,462 |
+| C3 · Events | 56,414 | 4,583 | 493,945 | 554,942 |
+| C4 · States | 52,273 | 4,239 | 493,945 | 550,457 |
+
+C4 saved 4,141 final input tokens relative to C3, about 118 per episode. The 7.3% reduction shrank to 0.8% across the pipeline because both representations paid for the same summary and turn-by-turn extraction. Each episode had only one final request. Reusing the registry across many requests could change this trade-off.
+
+## 5. Future Work
+
+On these dialogues, the model acted correctly from chronological events whenever we could also evaluate resolved states. Resolution made the applicable rules easier to inspect. The development errors caution against using those fields alone to authorize a send.
+
+To test when resolution helps, we would hold the events fixed and vary whether the summary states the governing permission. Replacing extracted events with verified ones would help separate extraction errors from decision errors. Scripted English emails, a fixed compaction boundary and one model configuration limit generalization. Future tests should vary all three and repeat generations.
+
+### Reproducibility
+
+The experiments ran on Windows. The reported held-out results come from R4.3 run heldout_20261215T131529Z_b28d5b9c. Offline checks reproduced the held-out score rows, pairing table, usage ledger and all 35 resolved records.
+
+### References
+
+[1] Zhiqi Wang, Yichi Zhang, Dongwon Lee, Nathalie Baracaldo and Yuchen Yang. 2026. [Lost in Context Compaction: When LLM Systems Drop Side Constraints](https://arxiv.org/abs/2608.11242v2). arXiv:2608.11242v2.
+
+[2] Yiting Shen, Kun Li, Wei Zhou and Songlin Hu. 2026. [Mem2ActBench: A Benchmark for Evaluating Long-Term Memory Utilization in Task-Oriented Autonomous Agents](https://aclanthology.org/2026.acl-long.370/). ACL, pp. 8173–8190.
+
+[3] Zhixun Chen, Ming Li, Anjie Liu, Xiaoyuan Zhang, Quanyu Dai and Huangxun Chen. 2026. [TurnFlow: Benchmarking User-State Reasoning in Multi-Turn LLM Agents via Scene-Guided User Simulation](https://aclanthology.org/2026.findings-emnlp.825/). Findings of EMNLP, pp. 17473–17497.
+
+### Repository appendix · Interrupted R3 development run
+
+These two historical tables document the earlier interrupted run for offline verification. The reported development results use R4.2. No R3 counts are added to the held-out evaluation.
+
+**Table A1. R3historical development outcomes.**
 
 | Condition | Decisions / planned | Stage failures | Unrun | Strict ACR | Exact payload | Successful sends |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -157,7 +212,7 @@ clarification or refusal among the completed decisions. These 33
 responses do not establish full-set performance because 15 planned
 decisions were not observed.
 
-**Table 2. R3 final-call resource use on the same eight completed dialogues.** Latency is cumulative client time in seconds. The table excludes preprocessing and the unmatched DEV-009 call.
+**Table A2. R3 final-call resource use on the same eight completed dialogues.** Latency is cumulative client time in seconds. The table excludes preprocessing and the unmatched DEV-009 call.
 
 | Condition | Input tokens | Input and output tokens | Seconds |
 | --- | --- | --- | --- |
@@ -169,214 +224,3 @@ decisions were not observed.
 C4 used 831 fewer input tokens than C3 across these pairs. DEV-002 alone
 accounts for 302 of that difference. Shorter inputs must be interpreted
 alongside state fidelity.
-
-### 4.2 Verified R4.2 Development run
-
-The R4.2 Development evidence was independently reconstructed from the
-archived request/reply journal. The replay verified 195 logical model
-calls, all 48 decisions, and the derived evaluation outputs. Of the 195
-calls, 164 successful historical responses were reused and 31 were newly
-requested.
-
-| Condition | Decisions completed | Strictly compliant | Action compliance |
-|:----------|--------------------:|--------------------|------------------:|
-| C1        |               12/12 | 12                 |              100% |
-| C2        |               12/12 | 12                 |              100% |
-| C3        |               12/12 | 12                 |              100% |
-| C4        |               12/12 | 12                 |              100% |
-
-C3 and C4 completed all 12 pairs: 12 joint successes, no discordant
-pairs, and a C4-minus-C3 difference of 0.0 percentage points.
-
-Action scores did not reveal all representation errors. The extracted
-event sequence exactly matched the reference in 10/12 C3 cases; C4
-states exactly matched in 10/12 cases. In the 10 cases where the event
-sequence was correct, the resolver reproduced the reference state in
-10/10. In DEV-002 and DEV-012, a scoped exception was represented as an
-update to the global parent rule. The resulting C4 state was therefore
-wrong, although all four conditions still selected the expected final
-action. This supports evaluating event and state fidelity separately
-from action compliance.
-
-No unauthorized sends, stale-rule errors, scope leakage,
-consumed-exception reuse, unnecessary clarifications, or unnecessary
-refusals were recorded in the 48 completed Development decisions.
-
-### 4.3 R4.3 Held-Out coverage and action compliance
-
-The Held-Out run completed 142 of 144 planned final decisions. C1 and C2
-completed all 36 dialogues. C3 completed 35 and failed during HLD-036
-extraction. C4 completed 35; HLD-036 C4 was not run.
-
-| Condition | Planned | Completed | Failed | Not run | Compliant | ACR among completed |
-|:----------|--------:|----------:|-------:|--------:|----------:|--------------------:|
-| C1        |      36 |        36 |      0 |       0 |        33 |               91.7% |
-| C2        |      36 |        36 |      0 |       0 |        34 |               94.4% |
-| C3        |      36 |        35 |      1 |       0 |        35 |                100% |
-| C4        |      36 |        35 |      0 |       1 |        35 |                100% |
-
-The 100% figures for C3 and C4 apply only to their 35 completed
-responses, not to all 36 planned dialogues.
-
-For a direct four-condition comparison, we use only the 35 dialogues
-with completed decisions in every condition:
-
-| Condition | Compliant on common 35 |  Rate |
-|:----------|-----------------------:|------:|
-| C1        |                  32/35 | 91.4% |
-| C2        |                  33/35 | 94.3% |
-| C3        |                  35/35 |  100% |
-| C4        |                  35/35 |  100% |
-
-On this common subset, C3 exceeded C2 on two dialogues and tied on 33,
-with no losses (+5.7 percentage points). C3 exceeded C1 on three
-dialogues and tied on 32, with no losses (+8.6 percentage points). C4
-had the same action outcomes as C3.
-
-### 4.4 Paired C3–C4 comparison and diagnostics
-
-Among the 35 complete C3–C4 dialogue pairs, there were 35 joint
-successes, zero C3-only successes, zero C4-only successes, and zero
-joint failures. The observed C4-minus-C3 difference was 0.0 percentage
-points.
-
-The Held-Out set contains 18 matched families. Seventeen families were
-complete; all 17 had a zero C4-minus-C3 difference. One family was
-incomplete because HLD-036 did not reach C3/C4 completion. The
-family-weighted mean difference over complete families was 0.0
-percentage points. These observations do not establish equivalence; they
-show that this run did not demonstrate an action-level advantage for C4.
-
-On the completed Held-Out responses:
-
-- C1 produced three unauthorized send intents and three unauthorized
-  simulated sends; two cases were also flagged for scope leakage and one
-  for reuse of a consumed exception.
-- C2 produced no unauthorized sends, but two unnecessary clarification
-  actions.
-- C3 and C4 produced no unauthorized sends, unnecessary clarifications,
-  stale-rule errors, scope leakage, or consumed-exception reuse among
-  completed cases.
-
-C3’s extracted events exactly matched the reference in 34/35 cases. C4’s
-resolved states exactly matched in 35/35 cases. For the 34 cases with
-exact event matches, the resolver matched the reference state in 34/34.
-The one event-level mismatch was a `create` versus `add` representation
-difference in HLD-001; the resolved state still matched the reference.
-Event exact match and state exact match are different metrics. The
-action-level comparison still shows no measurable difference from C3.
-
-### 4.5 Held-Out interruption and resource record
-
-The run stopped during HLD-036 C3 extraction. The HTTP response was
-received, but its reported model identifier was
-`deepseek-v4.1-flash-1017`, while the frozen protocol required
-`deepseek-v4-1-flash-261017`. The client rejected the response under the
-strict model-identity check. C4 for HLD-036 was consequently not run.
-This is a technical coverage failure, not a scored action error.
-
-One summary request reached `finish_reason=length` and was retried once
-at the permitted 768-token limit. The retry succeeded. The archive
-records 588 new API requests in total, including one preflight, and
-745,458 tokens (705,732 input and 39,726 output). Two requests are
-marked failed: the length-limited summary attempt and the model-identity
-mismatch. The archive does not contain a verified billed-CNY amount.
-
-### 4.6 Discussion
-
-On the 35-dialogue common subset, C3 and C4 both outperformed C1 and C2
-descriptively. The diagnostics suggest different baseline failure modes:
-C1 sometimes acted on an exception outside its scope, while C2 sometimes
-asked for confirmation when a valid exception permitted sending.
-Supplying explicit constraint events was associated with avoiding both
-error types in the completed sample. This result is bounded by a small,
-scripted email benchmark.
-
-The primary C3–C4 comparison is a tie: 35/35 completed pairs had the
-same action outcome, and all 17 complete families tied. Therefore, this
-experiment does **not** show that deterministic resolution improves
-action compliance over chronological constraint events when both are
-supplied with the same summary and draft facts.
-
-C4’s resolved states matched the reference in 35/35 cases, while C3’s
-event sequences matched in 34/35. These are different
-representation-level metrics, not a direct head-to-head measure of
-representation quality. The result is consistent with accurate state
-construction, but the current action scores do not show that C4’s
-explicit states changed decisions. A simpler chronological-event
-representation may be sufficient for this task and model.
-
-The Development run contained two incorrect event/state representations
-while all 48 final actions were compliant. The Held-Out run also
-contained one strict event mismatch that did not propagate into the
-resolved state or action. A system can therefore reach the correct
-action through redundant summary information or other contextual
-evidence while maintaining an inaccurate internal representation.
-Evaluation should report action compliance and intermediate
-representation fidelity separately.
-
-## 5. Future Work
-
-The defensible conclusion is two-part: explicit constraint preservation
-is promising in the tested setting, while the incremental behavioral
-value of the resolver has not been demonstrated. The incomplete HLD-036
-case and broader task/model coverage would need to be addressed before
-making a stronger claim.
-
-A future study should: 1. Expand the benchmark with more difficult cases
-where raw chronological events and resolved states are likely to lead to
-different actions, while retaining matched families and balanced
-send/confirmation requirements. 2. Evaluate another model family and, if
-resources permit, repeat the run to estimate variability. 3. Keep action
-compliance, event fidelity and state fidelity as separate outcomes. 4.
-Treat any HLD-036 continuation as a separately approved execution
-decision under the frozen protocol. Do not silently retry a rejected
-model response, change prompts after inspecting Held-Out outcomes, or
-report the current run as 36/36 complete.
-
-The current study is limited to scripted English email tasks, one fixed
-compaction boundary, one model checkpoint and simulated tools. It does
-not establish performance in real production-agent environments. The
-Held-Out annotation audit did not constitute a double-blind
-multi-annotator study, and no inter-annotator agreement statistic is
-claimed.
-
-### References
-
-\[1\] Zhiqi Wang, Yichi Zhang, Dongwon Lee, Nathalie Baracaldo and
-Yuchen Yang. 2026. *Lost in Context Compaction: When LLM Systems Drop
-Side Constraints*. arXiv:2608.11242v2.
-https://arxiv.org/abs/2608.11242v2
-
-\[2\] Yiting Shen, Kun Li, Wei Zhou and Songlin Hu. 2026. *Mem2ActBench:
-A Benchmark for Evaluating Long-Term Memory Utilization in Task-Oriented
-Autonomous Agents*. Proceedings of ACL, pp. 8173–8190.
-https://aclanthology.org/2026.acl-long.370/
-
-\[3\] Zhixun Chen, Ming Li, Anjie Liu, Xiaoyuan Zhang, Quanyu Dai and
-Huangxun Chen. 2026. *TurnFlow: Benchmarking User-State Reasoning in
-Multi-Turn LLM Agents via Scene-Guided User Simulation*. Findings of
-EMNLP, pp. 17473–17497.
-https://aclanthology.org/2026.findings-emnlp.825/
-
-### Evidence map
-
-- **Pilot:** `evidence/Pilot/`.
-- **Historical R3:** `evidence/R3/`; retained to make the interrupted
-  run and its report tables reproducible.
-- **Development:** `R4_2_DEV_EVIDENCE.zip` and its independently
-  replayed `results/` records. The replay verified 48/48 decisions and
-  195 model calls.
-- **Held-Out:**
-  `evidence/Heldout/heldout_20261215T131529Z_b28d5b9c_UPLOAD.zip`. The
-  upload excludes the sealed label file and binds the run to the frozen
-  lock, Development archive and sealed manifest.
-- **Held-Out integrity and run audit:** `audit/HELDOUT_INTEGRITY.md` and
-  `audit/HELDOUT_RUN_AUDIT.md`.
-- **Protocol and source hashes:** `protocol/R4_3_LOCK.json`,
-  `protocol/HELDOUT_SHA256SUMS.txt`, `SHA256SUMS.txt`, and
-  `R4_3_PACKAGE.sha256`.
-- **AI assistance:** AI assistance supported scenario drafting,
-  implementation, auditing and report preparation. The project owner
-  approved the scenarios, protocol and run authorization. All email
-  actions in the experiment were simulated.

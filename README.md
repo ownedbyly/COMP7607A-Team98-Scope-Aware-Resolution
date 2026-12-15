@@ -37,14 +37,13 @@ constraint events. Do not describe the Held-Out run as 36/36 complete.
 
 ## Main materials
 
-- [`reports/Final_Report.md`](reports/Final_Report.md) — final research
-  report.
+- [Final report (PDF)](reports/Final_Report.pdf) · [Markdown](reports/Final_Report.md)
 - [`audit/HELDOUT_RUN_AUDIT.md`](audit/HELDOUT_RUN_AUDIT.md) — protocol
   binding, integrity, coverage, failure and outcome audit.
 - [`R4_3_STATUS.md`](R4_3_STATUS.md) — concise project status.
 - [`HANDOFF_CN.md`](HANDOFF_CN.md) — Chinese handoff.
 - [`CURRENT_PROJECT_R4_3/`](CURRENT_PROJECT_R4_3/) — current R4.3
-  source, tests, configuration and offline gate.
+  source, tests, configuration and original gate for the frozen archive.
 - [`CURRENT_PROJECT/`](CURRENT_PROJECT/) — preserved earlier project
   version.
 - [`protocol/`](protocol/) — frozen protocol and hash manifests.
@@ -56,17 +55,17 @@ constraint events. Do not describe the Held-Out run as 36/36 complete.
 Requirements: Python 3.10+ and a compatible Windows PowerShell or shell
 environment.
 
-From the repository root:
+Use the commands below from the repository root. The historical launchers require the original private development archive. For a public checkout, use this offline entry point.
 
 ``` powershell
 Push-Location .\CURRENT_PROJECT_R4_3
 python -B -m unittest discover -s tests
-python -B .\r4_3_gate.py
 Pop-Location
+python -B .\verify_public.py
 ```
 
-The offline test suite passed 225/225 in the recorded audit. The release
-gate independently replays the R4.2 Development evidence at 48/48. These
+The offline test suite passed 225/225 in the recorded audit. The public verifier
+independently replays the R4.2 Development evidence at 48/48. These
 commands are offline checks; they do not run model inference or continue
 Held-Out.
 
@@ -86,7 +85,5 @@ Held-Out.
 ## Evidence and integrity
 
 See `EVIDENCE_REGISTER.md`, `SHA256SUMS.txt`, `R4_3_PACKAGE.sha256`, and
-`audit/HELDOUT_RUN_AUDIT.md`. The original run archives are preserved
-for auditability. The exact status, limitations, and incomplete-case
+`audit/HELDOUT_RUN_AUDIT.md`. The original R4.3 result archive is unchanged. The R4.2 public copy has revised report text, templates and its own integrity manifest. See [publication notes](PUBLICATION_SCOPE.md). The exact status, limitations, and incomplete-case
 handling are documented in the report and audit.
-

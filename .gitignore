@@ -27,3 +27,5 @@ Thumbs.db
 *.log
 *.sqlite
 *.db
+
+!audit/offline_tests.log

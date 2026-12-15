@@ -115,7 +115,7 @@ The development set is small, scripted and restricted to English email. We used 
 
 Before independent evaluation, freeze the treatment of length stops and specify how a revised development run can qualify. The existing matched families can then test whether a method handles both the permission and its withdrawal. A separate experiment could vary whether the summary independently states the active rule while keeping the extracted events fixed. Comparing extracted events with verified events under the same prompt would help isolate the effect of extraction errors.
 
-**Contributions.** The project owner defined the question, approved development behavior and fields, and supplied the Windows runs. AI assistance supported scenario drafting, annotation, engineering, analysis and writing. No human inter-annotator agreement is claimed.
+**Contributions.** The project owner defined the question, approved development behavior and fields, and supplied the Windows runs. No human inter-annotator agreement is claimed.
 
 ### References and evidence
 

@@ -55,7 +55,7 @@ Windows，再重新打开 PowerShell。
 ``` powershell
 cd "D:\HKU\COMP7607A-Team98-R4\Team98_R4_WORK_PACKAGE"
 Set-ExecutionPolicy -Scope Process Bypass
-.\GITHUB_PUBLISH.ps1 -RemoteUrl "https://github.com/ownedbyly/COMP7607A-Team98-Scope-Aware-Resolution.git"
+.\tools/GITHUB_PUBLISH.ps1 -RemoteUrl "https://github.com/ownedbyly/COMP7607A-Team98-Scope-Aware-Resolution.git"
 ```
 
 脚本会： 1. 检查 Git 和项目目录； 2. 扫描常见 API Key、GitHub

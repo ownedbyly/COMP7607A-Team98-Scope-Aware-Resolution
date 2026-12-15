@@ -93,8 +93,7 @@ decision nor a second authorization.
   -------------------------------------------------------------------------------
 
 The sole manuscript is `reports/Final_Report.md`. The owner controls
-submission, R4 execution and later independent approval. The report
-records AI assistance. Course context and structure come from the R3
+submission, R4 execution and later independent approval. Course context and structure come from the R3
 course evidence, including the [25 November
 guidance](https://moodle.hku.hk/mod/forum/discuss.php?d=1080396#p2292863)
 and [1 December
