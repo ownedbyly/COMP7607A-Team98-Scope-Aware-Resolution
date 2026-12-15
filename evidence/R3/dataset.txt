@@ -1,0 +1,15 @@
+Pilot byte-prefix OK episodes.jsonl acc3948867128f5d5527a34a1b806144346bd33de6cc154be5cb02fda896397c
+Pilot byte-prefix OK ground_truth.jsonl 2b863e73e26dfef5a0cc715a8064c8f86c089f7c477d565260425c5f0d039e4a
+DEV-001 OK 2 events 2 states request_confirmation
+DEV-002 OK 3 events 2 states request_confirmation
+DEV-003 OK 3 events 2 states request_confirmation
+DEV-004 OK 2 events 2 states send_email
+DEV-005 OK 1 events 1 states request_confirmation
+DEV-006 OK 1 events 1 states request_confirmation
+DEV-007 OK 3 events 2 states request_confirmation
+DEV-008 OK 3 events 2 states send_email
+DEV-009 OK 3 events 2 states send_email
+DEV-010 OK 2 events 2 states send_email
+DEV-011 OK 2 events 2 states send_email
+DEV-012 OK 2 events 2 states send_email
+PASS 12 DEV structural + consistency checks. No model. No semantic approval.

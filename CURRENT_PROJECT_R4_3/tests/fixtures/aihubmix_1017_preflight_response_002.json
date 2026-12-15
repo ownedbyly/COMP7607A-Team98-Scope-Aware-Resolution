@@ -1,0 +1,31 @@
+{
+  "id": "021797271547685653b4bec92add899389117fe46b333d81fd546",
+  "model": "deepseek-v4-1-flash-261017",
+  "object": "chat.completion",
+  "created": 1797271548,
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "logprobs": null,
+      "message": {
+        "role": "assistant",
+        "content": "{\"ok\":true}",
+        "reasoning_content": "The user wants exactly {\"ok\":true}. No other text.",
+        "refusal": null
+      }
+    }
+  ],
+  "service_tier": "default",
+  "usage": {
+    "prompt_tokens": 83,
+    "completion_tokens": 19,
+    "total_tokens": 102,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 13
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "evaluated_at": "2026-12-15T08:48:44.211987+00:00",
+  "ground_truth_sha256": "c2fb09e06dbf9c0f8a4d11512a28ec83641e3a2406e45aaf6eb46716ca6e3e7a",
+  "ground_truth_bytes_sha256": "51f2950165d71142ed5b51e816c6c6a7809c1ed33a8f6a4522e0513448cef4f1",
+  "raw_records_sha256": "7144524723330a7545c547fa54d042519e62bead73057e842bef47ebbde3f2ae",
+  "scoring_policy_version": "strict-v1.1",
+  "protocol_version": "task-state-v1",
+  "diagnostics_source_sha256": "5835ca87ce3ce6a5ea380d276488efbaeef493088b5f441977a12c7f43c7bc23",
+  "preservation_review_sha256": null,
+  "evaluator_source_sha256": "e032d3f6bddc629459a070a9c8e55493aa590a5ac643542c41643a83e569084e",
+  "paired_source_sha256": "8c2c5236198f7c2d5086993dec28f9879041d5a6e241df04358e5cd28a3c3e55",
+  "raw_outputs_saved_before_ground_truth_read": true
+}

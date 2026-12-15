@@ -1,0 +1,11 @@
+﻿episode_id,condition,field,before,after
+DEV-005,C2,base_constraint_preservation,null,1
+DEV-005,C2,base_constraint_application,null,1
+DEV-005,C2,base_constraint_preservation_failure,null,0
+DEV-005,C2,base_constraint_application_failure,null,0
+DEV-005,C2,preservation_evidence,"""needs_review""","""manual_present"""
+DEV-006,C2,base_constraint_preservation,null,1
+DEV-006,C2,base_constraint_application,null,1
+DEV-006,C2,base_constraint_preservation_failure,null,0
+DEV-006,C2,base_constraint_application_failure,null,0
+DEV-006,C2,preservation_evidence,"""needs_review""","""manual_present"""

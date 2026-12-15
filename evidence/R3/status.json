@@ -1,0 +1,38 @@
+{
+  "status": "FAILED",
+  "stage": "verification",
+  "model": "deepseek-v4.1-flash-1017",
+  "expected_response_model": "deepseek-v4-1-flash-261017",
+  "episode_ids": [
+    "DEV-001",
+    "DEV-002",
+    "DEV-003",
+    "DEV-004",
+    "DEV-005",
+    "DEV-006",
+    "DEV-007",
+    "DEV-008",
+    "DEV-009",
+    "DEV-010",
+    "DEV-011",
+    "DEV-012"
+  ],
+  "real_email": false,
+  "started_utc": "2026-12-15T08:40:27.145415+00:00",
+  "authorization": "[REDACTED]",
+  "owner_record": {
+    "proposal_sha256": "1426bca8aca04d7e7e23a17ed057e622bf25218dfded73912d5e1f0a26ae8115",
+    "owner_gt_fields_approved": true,
+    "protocol_freeze_approved": true,
+    "budget_checked": true,
+    "date": "2026-12-15T16:40:55.346152+08:00",
+    "source": "Local owner console, DEV12-R3 review-and-run",
+    "statement": "APPROVE DEV12",
+    "scope": "Audited fields, protocol freeze, budget and one DEV run only"
+  },
+  "generation": "incomplete",
+  "logged_calls": 132,
+  "first_issue": "compaction: ModelError: Invalid compacted summary",
+  "error": "ValueError: compaction: ModelError: Invalid compacted summary",
+  "ended_utc": "2026-12-15T08:48:44.250168+00:00"
+}

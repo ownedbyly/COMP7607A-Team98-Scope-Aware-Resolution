@@ -1,0 +1,34 @@
+{
+  "provider": "aihubmix",
+  "model": "deepseek-v4.1-flash-1017",
+  "base_url": "https://aihubmix.com/v1",
+  "api_key_env": "AIHUBMIX_API_KEY",
+  "timeout_seconds": 180,
+  "episodes_path": "data/development/episodes.jsonl",
+  "ground_truth_path": "data/development/ground_truth.jsonl",
+  "output_dir": "results/aihubmix_1017_new",
+  "conditions": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+  ],
+  "options": {
+    "temperature": 0,
+    "max_tokens": 768
+  },
+  "summary_num_predict": 512,
+  "extraction_num_predict": 1800,
+  "engineering_continuation_threshold": 0.8,
+  "split": "development",
+  "response_mode": "json_object",
+  "require_model_echo": true,
+  "disable_thinking": true,
+  "preflight_max_tokens": 128,
+  "pricing_scenario": {
+    "input_usd_per_million": 0.33,
+    "output_usd_per_million": 1.32,
+    "cny_per_usd": 7.5
+  },
+  "expected_response_model": "deepseek-v4-1-flash-261017"
+}

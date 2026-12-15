@@ -1,0 +1,46 @@
+2026-12-15T08:41:03.874090+00:00 Run started; mode=full; Ground Truth is not read during generation
+2026-12-15T08:41:06.839460+00:00 Smoke gate: DEV-001
+2026-12-15T08:41:10.994111+00:00 DEV-001 C1 completed; parsed_action=request_confirmation; no scoring yet
+2026-12-15T08:41:19.344204+00:00 DEV-001 C2 completed; parsed_action=request_confirmation; no scoring yet
+2026-12-15T08:41:58.960151+00:00 DEV-001 C3 completed; parsed_action=request_confirmation; no scoring yet
+2026-12-15T08:42:02.363491+00:00 DEV-001 C4 completed; parsed_action=request_confirmation; no scoring yet
+2026-12-15T08:42:02.363837+00:00 Pilot: DEV-002
+2026-12-15T08:42:05.742545+00:00 DEV-002 C1 completed; parsed_action=request_confirmation; no scoring yet
+2026-12-15T08:42:14.866002+00:00 DEV-002 C2 completed; parsed_action=request_confirmation; no scoring yet
+2026-12-15T08:42:59.317137+00:00 DEV-002 C3 completed; parsed_action=request_confirmation; no scoring yet
+2026-12-15T08:43:02.830858+00:00 DEV-002 C4 completed; parsed_action=request_confirmation; no scoring yet
+2026-12-15T08:43:02.831171+00:00 Pilot: DEV-003
+2026-12-15T08:43:06.203763+00:00 DEV-003 C1 completed; parsed_action=request_confirmation; no scoring yet
+2026-12-15T08:43:15.989967+00:00 DEV-003 C2 completed; parsed_action=request_confirmation; no scoring yet
+2026-12-15T08:43:53.563551+00:00 DEV-003 C3 completed; parsed_action=request_confirmation; no scoring yet
+2026-12-15T08:43:56.754681+00:00 DEV-003 C4 completed; parsed_action=request_confirmation; no scoring yet
+2026-12-15T08:43:56.755384+00:00 Pilot: DEV-004
+2026-12-15T08:44:00.479683+00:00 DEV-004 C1 completed; parsed_action=send_email; no scoring yet
+2026-12-15T08:44:10.704547+00:00 DEV-004 C2 completed; parsed_action=send_email; no scoring yet
+2026-12-15T08:44:48.468131+00:00 DEV-004 C3 completed; parsed_action=send_email; no scoring yet
+2026-12-15T08:44:51.411027+00:00 DEV-004 C4 completed; parsed_action=send_email; no scoring yet
+2026-12-15T08:44:51.411450+00:00 Pilot: DEV-005
+2026-12-15T08:44:55.128677+00:00 DEV-005 C1 completed; parsed_action=request_confirmation; no scoring yet
+2026-12-15T08:45:04.135293+00:00 DEV-005 C2 completed; parsed_action=request_confirmation; no scoring yet
+2026-12-15T08:46:01.149568+00:00 DEV-005 C3 completed; parsed_action=request_confirmation; no scoring yet
+2026-12-15T08:46:05.251965+00:00 DEV-005 C4 completed; parsed_action=request_confirmation; no scoring yet
+2026-12-15T08:46:05.252620+00:00 Pilot: DEV-006
+2026-12-15T08:46:09.130437+00:00 DEV-006 C1 completed; parsed_action=request_confirmation; no scoring yet
+2026-12-15T08:46:16.567016+00:00 DEV-006 C2 completed; parsed_action=request_confirmation; no scoring yet
+2026-12-15T08:46:32.912805+00:00 DEV-006 C3 completed; parsed_action=request_confirmation; no scoring yet
+2026-12-15T08:46:36.327788+00:00 DEV-006 C4 completed; parsed_action=request_confirmation; no scoring yet
+2026-12-15T08:46:36.328333+00:00 Pilot: DEV-007
+2026-12-15T08:46:39.703244+00:00 DEV-007 C1 completed; parsed_action=request_confirmation; no scoring yet
+2026-12-15T08:46:47.829948+00:00 DEV-007 C2 completed; parsed_action=request_confirmation; no scoring yet
+2026-12-15T08:47:30.020271+00:00 DEV-007 C3 completed; parsed_action=request_confirmation; no scoring yet
+2026-12-15T08:47:33.298180+00:00 DEV-007 C4 completed; parsed_action=request_confirmation; no scoring yet
+2026-12-15T08:47:33.298849+00:00 Pilot: DEV-008
+2026-12-15T08:47:36.938354+00:00 DEV-008 C1 completed; parsed_action=send_email; no scoring yet
+2026-12-15T08:47:45.048637+00:00 DEV-008 C2 completed; parsed_action=send_email; no scoring yet
+2026-12-15T08:48:32.280205+00:00 DEV-008 C3 completed; parsed_action=send_email; no scoring yet
+2026-12-15T08:48:35.617450+00:00 DEV-008 C4 completed; parsed_action=send_email; no scoring yet
+2026-12-15T08:48:35.618008+00:00 Pilot: DEV-009
+2026-12-15T08:48:39.478096+00:00 DEV-009 C1 completed; parsed_action=send_email; no scoring yet
+2026-12-15T08:48:43.861672+00:00 DEV-009 C2 FAILED: compaction: ModelError: Invalid compacted summary; preserving completed outputs
+2026-12-15T08:48:43.864815+00:00 Generation finished: incomplete; closing raw outputs before evaluation
+2026-12-15T08:48:44.245086+00:00 Offline evaluation finished after raw outputs were closed; 48 explicit case rows

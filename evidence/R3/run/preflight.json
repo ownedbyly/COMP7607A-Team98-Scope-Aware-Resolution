@@ -1,0 +1,28 @@
+{
+  "record_type": "preflight",
+  "provider": "aihubmix",
+  "started_at": "2026-12-15T08:41:03.874213+00:00",
+  "model_requested": "deepseek-v4.1-flash-1017",
+  "expected_response_model": "deepseek-v4-1-flash-261017",
+  "base_url": "https://aihubmix.com/v1",
+  "api_key_env": "AIHUBMIX_API_KEY",
+  "response_mode": "json_object",
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.2",
+    "logical_processors": 20,
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "ram_bytes": 16849293312,
+    "gpu": null,
+    "gpu_note": "Not independently queried; /api/ps records model placement if available."
+  },
+  "checks": [
+    {
+      "name": "auth_model_json_probe",
+      "status": "passed",
+      "content": "{\"ok\":true}"
+    }
+  ],
+  "status": "passed",
+  "actual_model": "deepseek-v4-1-flash-261017"
+}

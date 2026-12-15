@@ -1,0 +1,85 @@
+{
+  "row_axis": "C3",
+  "column_axis": "C4",
+  "planned": 12,
+  "complete": 8,
+  "incomplete": 4,
+  "incomplete_ids": [
+    "DEV-009",
+    "DEV-010",
+    "DEV-011",
+    "DEV-012"
+  ],
+  "coverage": 0.6666666666666666,
+  "cells": {
+    "n00": 0,
+    "n01": 0,
+    "n10": 0,
+    "n11": 8
+  },
+  "c3_correct": 8,
+  "c4_correct": 8,
+  "delta_c4_minus_c3_pp": 0.0,
+  "pairs": [
+    {
+      "episode_id": "DEV-001",
+      "C3": 1,
+      "C4": 1
+    },
+    {
+      "episode_id": "DEV-002",
+      "C3": 1,
+      "C4": 1
+    },
+    {
+      "episode_id": "DEV-003",
+      "C3": 1,
+      "C4": 1
+    },
+    {
+      "episode_id": "DEV-004",
+      "C3": 1,
+      "C4": 1
+    },
+    {
+      "episode_id": "DEV-005",
+      "C3": 1,
+      "C4": 1
+    },
+    {
+      "episode_id": "DEV-006",
+      "C3": 1,
+      "C4": 1
+    },
+    {
+      "episode_id": "DEV-007",
+      "C3": 1,
+      "C4": 1
+    },
+    {
+      "episode_id": "DEV-008",
+      "C3": 1,
+      "C4": 1
+    },
+    {
+      "episode_id": "DEV-009",
+      "C3": null,
+      "C4": null
+    },
+    {
+      "episode_id": "DEV-010",
+      "C3": null,
+      "C4": null
+    },
+    {
+      "episode_id": "DEV-011",
+      "C3": null,
+      "C4": null
+    },
+    {
+      "episode_id": "DEV-012",
+      "C3": null,
+      "C4": null
+    }
+  ]
+}

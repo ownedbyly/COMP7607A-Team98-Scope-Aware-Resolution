@@ -1,0 +1,1 @@
+ValueError: compaction: ModelError: Invalid compacted summary

@@ -1,0 +1,14 @@
+{
+  "model": "llama3.1:8b",
+  "base_url": "http://localhost:11434",
+  "timeout_seconds": 180,
+  "episodes_path": "data/development/episodes.jsonl",
+  "ground_truth_path": "data/development/ground_truth.jsonl",
+  "output_dir": "results/pilot",
+  "conditions": ["C1", "C2", "C3", "C4"],
+  "options": {"temperature": 0, "seed": 42, "num_ctx": 8192, "num_predict": 768},
+  "summary_num_predict": 512,
+  "extraction_num_predict": 1800,
+  "keep_alive": "10m",
+  "engineering_continuation_threshold": 0.8
+}

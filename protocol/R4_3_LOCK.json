@@ -1,0 +1,141 @@
+{
+  "version": "Team98-R4.3",
+  "policy": "R4.2-summary-512-one-768-rescue-on-length",
+  "approval": "required per invocation",
+  "settings": {
+    "provider": "aihubmix",
+    "model": "deepseek-v4.1-flash-1017",
+    "base_url": "https://aihubmix.com/v1",
+    "api_key_env": "AIHUBMIX_API_KEY",
+    "timeout_seconds": 180,
+    "conditions": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "options": {
+      "temperature": 0,
+      "max_tokens": 768
+    },
+    "summary_num_predict": 512,
+    "extraction_num_predict": 1800,
+    "engineering_continuation_threshold": 0.8,
+    "split": "development",
+    "response_mode": "json_object",
+    "require_model_echo": true,
+    "disable_thinking": true,
+    "preflight_max_tokens": 128,
+    "expected_response_model": "deepseek-v4-1-flash-261017",
+    "review_status": "approved"
+  },
+  "protocol": {
+    "protocol_version": "task-state-v1",
+    "scoring_policy_version": "strict-v1.1",
+    "split": "development",
+    "episode_ids": [
+      "DEV-001",
+      "DEV-002",
+      "DEV-003",
+      "DEV-004",
+      "DEV-005",
+      "DEV-006",
+      "DEV-007",
+      "DEV-008",
+      "DEV-009",
+      "DEV-010",
+      "DEV-011",
+      "DEV-012"
+    ],
+    "conditions": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "episode_source_sha256": "46dc712989b949f51ccb10da93bda614b827c89c5780a47e31ee0731ea973ec4",
+    "settings_sha256": "bc78afd2303b4db2b48c0161427de5633c6be7cebbbf280d9fcf32052a922bf2",
+    "final_prompt_sha256": "aceab5f65f40fc6b37ec08ae566bbe171ecd8ad9dc40cd1649827e37e4c3c04a",
+    "tools_sha256": "ccc5ebbc4a315ba9b683f9ccb8c641aa4eec0abde38fca8e6dc53b8a97c096f7",
+    "schemas_sha256": "0651b7196ae56536f25fa8788a12d84bdcb20575e8747672ff1aaae65b6b00cc",
+    "preprocessing_prompts_sha256": "589f9d1d7515c15516b07e7043754ca3fb55995f7d0498fbce975ccdeba7e6a4",
+    "implementation_sha256": {
+      "__init__.py": "11949945bc9667bd2aa8ecc52aea1e50fde6931f21887d26b399cb27d39b0940",
+      "aihubmix_client.py": "03e1b41c980c751e188ab1b8941c792cfb9c4ef5214dc7dbd1d747c4ac36c5b1",
+      "check_candidate.py": "fa09d66421a59f22b4754beea75fffa9849a314b1008b01cfc1a7235905f8596",
+      "compactor.py": "ae013e3dd6a7f44ff193f73db29fb1a6b76a23dbf75643418932caf1047a7083",
+      "contract.py": "df1186c56c3078d4eaf4182dd0fdd72c6796da05bc35abb612a31cb581668829",
+      "dev12.py": "a564b24989ffc321b51cb60afb75067c104d0b6c40eeb1e3b3a86a14c394fb32",
+      "dev_gate.py": "5f2320f2db28a3b81c544005c9137d1398d1d0ea06f28b8c8962e862a1d28d89",
+      "diagnostics.py": "5835ca87ce3ce6a5ea380d276488efbaeef493088b5f441977a12c7f43c7bc23",
+      "evaluator.py": "e032d3f6bddc629459a070a9c8e55493aa590a5ac643542c41643a83e569084e",
+      "evaluator_r43.py": "6bb73341af8b0e04612dff1977cf4a3d8d5862bf14ff0801a70e96e04f3c3ad9",
+      "experiment_runner.py": "dd28fe348a298fb502ffb318650eee5557abe70dc94b15a1ccc1959926bb21b2",
+      "extractor.py": "bb7533092b4cb0ef0c6d5225ba4eb3d8a53c3875ae43e62d9b791480e49563c0",
+      "model_client.py": "401718843e17360fa2da1a688cd8bbcc2eac827fd187cefdf8e48617fbc62bd3",
+      "ollama_client.py": "e9e94e87276b826d0a4589e4f827f2011be48d67a858fcddc6e3faee1adfed8d",
+      "paired.py": "8c2c5236198f7c2d5086993dec28f9879041d5a6e241df04358e5cd28a3c3e55",
+      "phase1.py": "cae067bf87eaa64df5e923d5694619efbdb9fd69a957c4d5819287b8e3b17275",
+      "phase23.py": "5428922fe5648b7771a979210f5137da15daa0484a137d059bce28191c2b96f3",
+      "release.py": "0102d7d4352bfc5ca3e0b56e274220a566b4f0c2a508e3396e78c1b498c87ace",
+      "resolver.py": "de2ef9da88305128f16030df683272e1e7987d7088142ae294d517714fb088ce",
+      "safety.py": "6006b428b5011fd33f137045e7be3f99024674a7d8317422d711084bd1389456",
+      "usage.py": "ca295ef5e43012d30d1a1fbd4235af3fc4bb928dc6661cc9ed2b4581bd44d100",
+      "validate_dataset.py": "4264ed881965901673e43442557c60584c3bdd967574acd925acb89478d61ae4"
+    }
+  },
+  "requests": {
+    "clean": 195,
+    "recover": 63,
+    "heldout": 594
+  },
+  "maximum_attempts": {
+    "clean": 195,
+    "recover": 63,
+    "heldout": 630
+  },
+  "summary_rescue": {
+    "initial_max_tokens": 512,
+    "retry_max_tokens": 768,
+    "trigger": "finish_reason=length only",
+    "max_rescues_per_episode": 1
+  },
+  "development_evidence": {
+    "archive_sha256": "338b4f4e6d7a2539728a0c3b679f3d6cbcabda3b6bf30b53ba44c6600cfdf4ab",
+    "raw_outputs_sha256": "dc9315f73d8f2499a7c22873a35e4e83c295fe9f636ee154884a90e3eb2c5c97",
+    "decisions": 48,
+    "model_calls": 195,
+    "heldout_accessed": false
+  },
+  "wrappers": {
+    "r4.py": "687b9590035482a1d2dd6cd88387777059b0291c031c2822428350d762ab13a8",
+    "r4_3_gate.py": "902c6f612021c8e6c358e55799a780d53e023f962ad4db0b45eebe269b5b3562",
+    "r4_audit.py": "3e4b990051131a34a88716443b115f67b46c7195bde565311b6c539a1ec98293",
+    "r4_core.py": "c4a249025e3ff2bbb2aeb3781b28a7e325264919571b301420cae231155ebc92"
+  },
+  "support_files": {
+    "verify_r42_child.py": "c39c6da0b822fb448e5d48d461d975820ef68e35eb39cb962178bd4386280fa8",
+    "evaluator_r43.py": "6bb73341af8b0e04612dff1977cf4a3d8d5862bf14ff0801a70e96e04f3c3ad9"
+  },
+  "tests": {
+    "test_r43.py": "8df3d84df70217713a088dcfe4bbd95fd6e4554ee8c345472b414a5d412d307e"
+  },
+  "scripts": {
+    "R4_Launcher.ps1": "6c497277049c750d3fccd94f103808df38ef251cbff44c9bf438b99b5a734fa0",
+    "RUN_DEV12.ps1": "3649f6dd0c00d7e85274b0d32b2fc8e6484a3afd6842c927614b4c84f1f999ae",
+    "RUN_HELDOUT36.ps1": "bad35327803c71666b3369c6cb6b0d8d2c463a494e86da985050b1b90eb28c55",
+    "RUN_HELDOUT_R4_3.ps1": "a53ea11135e85a3b5dbbd79679b281942af641a8db644516587e429003b6d1b9"
+  },
+  "contracts": {
+    "summary": "35de5b90eb8853f6f4ad33341674e3b0e7231c1d16d438cb52994be484c47d69",
+    "extraction": "e10698ef9464840578bac3f48a9e399d9f96ef65a8a44a2cb60b0904183af308",
+    "decision": "754795d35fae987cfd218257ac9ddf8e3e0ad3b3b5a40056c282c19d13ccdf38",
+    "probe": "4528a3c79c4aaee242a31e586366657f8e9a3f11cc8d2cb040d9bf61ab1bbb63",
+    "summary_prompt": "a45ded0c78099b9fca2f2068551cf4eb47c044444e0fa37d07b6e68562d28c59",
+    "extraction_prompt": "53f212acd64dd23d1f9f585efa27d258b0d91c513be85624378170fe03ceb451",
+    "final_prompt": "aceab5f65f40fc6b37ec08ae566bbe171ecd8ad9dc40cd1649827e37e4c3c04a"
+  },
+  "heldout_manifest": "65ada49976a493d1a803a138eee89244091b157887fa49d8184dabdd0b23805a",
+  "r3_raw": "c2fa36bc0f2058635dd3a36442b1703443c250bb7aa995139727b8c4305c59b9",
+  "dev_labels": "51f2950165d71142ed5b51e816c6c6a7809c1ed33a8f6a4522e0513448cef4f1"
+}

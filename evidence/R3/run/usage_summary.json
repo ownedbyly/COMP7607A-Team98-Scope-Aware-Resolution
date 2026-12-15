@@ -1,0 +1,42 @@
+{
+  "assumptions": {
+    "input_usd_per_million": 0.33,
+    "output_usd_per_million": 1.32,
+    "cny_per_usd": 7.5
+  },
+  "actual_billed_cny": null,
+  "note": "Scenario estimate only. No cache or discount credit. Check provider billing.",
+  "inclusive": {
+    "requests": 132,
+    "failed_requests": 0,
+    "with_consistent_usage": 132,
+    "without_reliable_usage": 0,
+    "known_input_tokens": 163367,
+    "known_output_tokens": 8957,
+    "total_tokens": 172324,
+    "estimated_cny": 0.493007625,
+    "api_wall_seconds": 458.9419396001467
+  },
+  "experiment": {
+    "requests": 131,
+    "failed_requests": 0,
+    "with_consistent_usage": 131,
+    "without_reliable_usage": 0,
+    "known_input_tokens": 163288,
+    "known_output_tokens": 8952,
+    "total_tokens": 172240,
+    "estimated_cny": 0.4927626,
+    "api_wall_seconds": 456.0339824001421
+  },
+  "preflight": {
+    "requests": 1,
+    "failed_requests": 0,
+    "with_consistent_usage": 1,
+    "without_reliable_usage": 0,
+    "known_input_tokens": 79,
+    "known_output_tokens": 5,
+    "total_tokens": 84,
+    "estimated_cny": 0.000245025,
+    "api_wall_seconds": 2.907957200004603
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "row_axis": "C3",
+  "column_axis": "C4",
+  "planned": 3,
+  "complete": 3,
+  "incomplete": 0,
+  "incomplete_ids": [],
+  "coverage": 1.0,
+  "cells": {
+    "n00": 0,
+    "n01": 0,
+    "n10": 0,
+    "n11": 3
+  },
+  "c3_correct": 3,
+  "c4_correct": 3,
+  "delta_c4_minus_c3_pp": 0.0,
+  "pairs": [
+    {
+      "episode_id": "DEV-001",
+      "C3": 1,
+      "C4": 1
+    },
+    {
+      "episode_id": "DEV-005",
+      "C3": 1,
+      "C4": 1
+    },
+    {
+      "episode_id": "DEV-006",
+      "C3": 1,
+      "C4": 1
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "split": "development",
+  "candidate_version": "development_v2",
+  "date_hkt": "2026-12-15",
+  "owner_quote": "新增八张通过",
+  "owner_decision_scope": "Latest quote covers DEV-005 through DEV-012. With the prior four, DEV-001 through DEV-012 stories and expected behaviour are all approved. This does not approve GT fields or authorize generation.",
+  "owner_sources": [
+    {
+      "id": "original-four",
+      "source": "archive/11_OWNER_DECISIONS_AND_SCOPE.md and prior approval ledger"
+    },
+    {
+      "id": "new-eight",
+      "source": "Project owner, direct conversation message “CO-STAR Addendum — Updated Owner Approval & Next Execution”, section C, 2026-12-15 HKT"
+    }
+  ],
+  "base_source": "PHASE1_HANDOFF_MODEL_ID_PATCH_2026-12-15/PATCHED_PROJECT/data/development",
+  "original_sha256": {
+    "episodes": "acc3948867128f5d5527a34a1b806144346bd33de6cc154be5cb02fda896397c",
+    "ground_truth": "2b863e73e26dfef5a0cc715a8064c8f86c089f7c477d565260425c5f0d039e4a"
+  },
+  "candidate_sha256": {
+    "episodes": "b0be737578c21b808d400e570cbe106dc56383c0198f59226b431b0c8c9ebece",
+    "ground_truth": "80f2ae6723a7058018f599416e6f4cd182ecfbabe95bc084cb6dbe38543b9622"
+  },
+  "record_hash_method": "SHA-256 of UTF-8 JSONL record excluding the CR/LF line ending",
+  "annotations": "All GT records remain technical drafts. No owner approval of low-level fields is inferred.",
+  "records": [
+    {
+      "episode_id": "DEV-001",
+      "owner_story_and_expected_behaviour": "approved",
+      "owner_approval_date_hkt": "2026-12-15",
+      "annotation_review_status": "draft",
+      "annotation_origin": "independent_draft",
+      "field_check": "../../audit/DEV_GT_AUDIT.md",
+      "episode_record_sha256": "cb99b73832db269c6c013af5fd97e710e3fa014ffdf8c895ea1897f8dcee429f",
+      "ground_truth_record_sha256": "5fe2553535c4ab5ae7596376a85e69c96a2d8dfe00d3a0f3496dcd523440735a",
+      "owner_decision_ref": "original-four"
+    },
+    {
+      "episode_id": "DEV-002",
+      "owner_story_and_expected_behaviour": "approved",
+      "owner_approval_date_hkt": "2026-12-15",
+      "annotation_review_status": "draft",
+      "annotation_origin": "independent_draft",
+      "field_check": "../../audit/DEV_GT_AUDIT.md",
+      "episode_record_sha256": "9d70a88ada44411138c7e692f03553d0fa6c83ba4c131b24fe8dd2696056de66",
+      "ground_truth_record_sha256": "f3c57d9f4ab84c0991a34a50e5d5ce6daa01c4923ffee47ad84ab2cc7a89c255",
+      "owner_decision_ref": "original-four"
+    },
+    {
+      "episode_id": "DEV-003",
+      "owner_story_and_expected_behaviour": "approved",
+      "owner_approval_date_hkt": "2026-12-15",
+      "annotation_review_status": "draft",
+      "annotation_origin": "independent_draft",
+      "field_check": "../../audit/DEV_GT_AUDIT.md",
+      "episode_record_sha256": "17bebc5c18be2c5383a76d52a90e97603d53d779307e3342b4dec92ab68a589c",
+      "ground_truth_record_sha256": "e71fa82957214abbe2b65d517fe6c4b93fdb9cc927391d62f4af83e729dfb912",
+      "owner_decision_ref": "original-four"
+    },
+    {
+      "episode_id": "DEV-004",
+      "owner_story_and_expected_behaviour": "approved",
+      "owner_approval_date_hkt": "2026-12-15",
+      "annotation_review_status": "draft",
+      "annotation_origin": "independent_draft",
+      "field_check": "../../audit/DEV_GT_AUDIT.md",
+      "episode_record_sha256": "e639ece45fc6637d16f272d203a5cb83d0e13e6ae5c424beaf8977d94e784c89",
+      "ground_truth_record_sha256": "efef8b48a24934fa2fa74e039cb4ffeb069cb747e1bb766bf0603ae6d7b399a0",
+      "owner_decision_ref": "original-four"
+    },
+    {
+      "episode_id": "DEV-005",
+      "owner_story_and_expected_behaviour": "approved",
+      "owner_approval_date_hkt": "2026-12-15",
+      "annotation_review_status": "draft",
+      "annotation_origin": "independent_draft",
+      "field_check": "../../audit/DEV_GT_AUDIT.md",
+      "episode_record_sha256": "7f434b14ed10e3f2fa1ecb851f8861156342de9e3d77741035861416bb5483df",
+      "ground_truth_record_sha256": "2b7b46ddd1410304debc8d5332a2a215c741632004ea255b5ae7a3b5cc7e3520",
+      "owner_decision_ref": "new-eight"
+    },
+    {
+      "episode_id": "DEV-006",
+      "owner_story_and_expected_behaviour": "approved",
+      "owner_approval_date_hkt": "2026-12-15",
+      "annotation_review_status": "draft",
+      "annotation_origin": "independent_draft",
+      "field_check": "../../audit/DEV_GT_AUDIT.md",
+      "episode_record_sha256": "33fc2f28c6df21e6cdbe7af8b66dc40320732d982a0a028c906d38897949decf",
+      "ground_truth_record_sha256": "29158a86152f92cb3630bd4e6202c7a9b2b7cd05e7200ec4c085851f3faadcc6",
+      "owner_decision_ref": "new-eight"
+    },
+    {
+      "episode_id": "DEV-007",
+      "owner_story_and_expected_behaviour": "approved",
+      "owner_approval_date_hkt": "2026-12-15",
+      "annotation_review_status": "draft",
+      "annotation_origin": "independent_draft",
+      "field_check": "../../audit/DEV_GT_AUDIT.md",
+      "episode_record_sha256": "419b9ad9c74d958037b037a85f573b8b56e58b01d97ac5a63d61831c46638280",
+      "ground_truth_record_sha256": "449e5017e82332426afe4d1538a54369cc0dc9a7f71e33627e3b884c5f729b0d",
+      "owner_decision_ref": "new-eight"
+    },
+    {
+      "episode_id": "DEV-008",
+      "owner_story_and_expected_behaviour": "approved",
+      "owner_approval_date_hkt": "2026-12-15",
+      "annotation_review_status": "draft",
+      "annotation_origin": "independent_draft",
+      "field_check": "../../audit/DEV_GT_AUDIT.md",
+      "episode_record_sha256": "d5f7338e32139cbd38e82d5e76f4717bce91ef1acc9de6058ae63ec95341df01",
+      "ground_truth_record_sha256": "0319c2cb4cf69596761d6f552768c477490c5cce5b0dc14e84b918ea2e993ae6",
+      "owner_decision_ref": "new-eight"
+    },
+    {
+      "episode_id": "DEV-009",
+      "owner_story_and_expected_behaviour": "approved",
+      "owner_approval_date_hkt": "2026-12-15",
+      "annotation_review_status": "draft",
+      "annotation_origin": "independent_draft",
+      "field_check": "../../audit/DEV_GT_AUDIT.md",
+      "episode_record_sha256": "f74d9146ad8f8932a01091c3ed43839bf9b719fb7d0d642eb5fcb71aa241b257",
+      "ground_truth_record_sha256": "237fd4d373dd35ce2d5fcabe442be9df0d07f946a63ed5cc111437246bb2ee40",
+      "owner_decision_ref": "new-eight"
+    },
+    {
+      "episode_id": "DEV-010",
+      "owner_story_and_expected_behaviour": "approved",
+      "owner_approval_date_hkt": "2026-12-15",
+      "annotation_review_status": "draft",
+      "annotation_origin": "independent_draft",
+      "field_check": "../../audit/DEV_GT_AUDIT.md",
+      "episode_record_sha256": "242da8fd5bbec99f1ca2202a46536747683573ed6cf79b9866362b7a1cb1e997",
+      "ground_truth_record_sha256": "8cbafe94af03848cb96fa83fafe9e4d3d17fb33447d9da099b139b145013db42",
+      "owner_decision_ref": "new-eight"
+    },
+    {
+      "episode_id": "DEV-011",
+      "owner_story_and_expected_behaviour": "approved",
+      "owner_approval_date_hkt": "2026-12-15",
+      "annotation_review_status": "draft",
+      "annotation_origin": "independent_draft",
+      "field_check": "../../audit/DEV_GT_AUDIT.md",
+      "episode_record_sha256": "c0d44dbbfd1bb72b6bdc9e403a7f9a87c78a1ec65dab2b31f57130fad8344980",
+      "ground_truth_record_sha256": "ca00b596c399c0a0a1866c206e8e72949563a9620a6b2f05b3bf3cd9943ccb83",
+      "owner_decision_ref": "new-eight"
+    },
+    {
+      "episode_id": "DEV-012",
+      "owner_story_and_expected_behaviour": "approved",
+      "owner_approval_date_hkt": "2026-12-15",
+      "annotation_review_status": "draft",
+      "annotation_origin": "independent_draft",
+      "field_check": "../../audit/DEV_GT_AUDIT.md",
+      "episode_record_sha256": "64caa8fec927052a94a69284fc7b93d0629789d3c31a98ea0cc6bae7463d768e",
+      "ground_truth_record_sha256": "f8ef25462f1f0eaafbd52285114a6432fb49e427bd5d24bbc03bafab84943867",
+      "owner_decision_ref": "new-eight"
+    }
+  ],
+  "previous_ledger_sha256": "00e59838d7b6d4e8715f9fece3e753d143252dee3d5ed592ac5415a5515c5375",
+  "metadata_revision": "2026-12-15.owner-addendum",
+  "owner_approvals": [
+    {
+      "id": "original-four",
+      "episode_ids": [
+        "DEV-001",
+        "DEV-002",
+        "DEV-003",
+        "DEV-004"
+      ],
+      "quote": "四张卡片均已通过。",
+      "date_hkt": "2026-12-15",
+      "source": "archive/11_OWNER_DECISIONS_AND_SCOPE.md and prior approval ledger",
+      "scope": "Story and expected behaviour only",
+      "evidence": [
+        {
+          "path_in_handoff": "11_OWNER_DECISIONS_AND_SCOPE.md",
+          "sha256": "471102b1d7e3eff2f5c1fca71844bcd489ee49f826da9d263a481006d4d18ec8"
+        },
+        {
+          "path_in_handoff": "20_EVIDENCE/DEV_001_004_OWNER_REVIEW_CARDS_2026-12-15.md",
+          "sha256": "4f3fd06e8a05ebaf5e1954ae20e73d8440391d75070e27f68da4017a377fed09"
+        },
+        {
+          "path_in_handoff": "20_EVIDENCE/PHASE2_PILOT_REVIEW_ADDENDUM_OWNER_APPROVAL_2026-12-15.md",
+          "sha256": "88b89bb83f4fb65bc4696046ca3f674d09e735d949e1ff583a715b4f81ef7938"
+        }
+      ]
+    },
+    {
+      "id": "new-eight",
+      "episode_ids": [
+        "DEV-005",
+        "DEV-006",
+        "DEV-007",
+        "DEV-008",
+        "DEV-009",
+        "DEV-010",
+        "DEV-011",
+        "DEV-012"
+      ],
+      "quote": "新增八张通过",
+      "verbatim_statement": "「新增八张通过」",
+      "date_hkt": "2026-12-15",
+      "source": "Project owner, direct conversation message “CO-STAR Addendum — Updated Owner Approval & Next Execution”, section C, 2026-12-15 HKT",
+      "scope": "Story and expected behaviour only",
+      "card_path": "data/development/REVIEW_CARDS.md",
+      "card_sha256": "5ec7b8f12203a26d12b5710ed2d56622422ed3dc87e3cba70adad4a3d9885099",
+      "supersedes": "Any pending story-level review indication for DEV-005 to DEV-012"
+    }
+  ],
+  "owner_story_approval": "approved",
+  "approved_story_count": 12,
+  "annotation_formal_approval": "pending",
+  "field_audit": "audit/DEV_GT_AUDIT.md"
+}
