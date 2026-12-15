@@ -90,8 +90,3 @@ See `EVIDENCE_REGISTER.md`, `SHA256SUMS.txt`, `R4_3_PACKAGE.sha256`, and
 for auditability. The exact status, limitations, and incomplete-case
 handling are documented in the report and audit.
 
-## AI assistance
-
-AI assistance supported scenario drafting, implementation, auditing, and
-report preparation. The project owner approved the scenarios, protocol,
-and run authorization. The experiment’s email actions were simulated.
